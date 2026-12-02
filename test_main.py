@@ -64,6 +64,3 @@ def test_list_items(monkeypatch):
     monkeypatch.setattr(main, "db", lambda: FakeConn([(1, "a"), (2, "b")]))
     r = client.get("/items")
     assert r.json() == [{"id": 1, "name": "a"}, {"id": 2, "name": "b"}]
-
-def test_deliberate_failure():
-    assert 1 + 1 == 3
